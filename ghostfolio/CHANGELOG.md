@@ -1,23 +1,18 @@
 ## Ghostfolio Release Notes
 
-### [`v3.99.0`](https://redirect.github.com/ghostfolio/ghostfolio/blob/HEAD/CHANGELOG.md#3990---2026-11-07)
+### [`v3.100.0`](https://redirect.github.com/ghostfolio/ghostfolio/blob/HEAD/CHANGELOG.md#31000---2026-11-15)
 
-[Compare Source](https://redirect.github.com/ghostfolio/ghostfolio/compare/3.98.0...3.99.0)
-
-##### Added
-
-- Added `comment` to the `AccountBalance` database schema as a preparation for notes in the account balances
-- Added the discovery endpoints of OAuth 2.1 to the server of the Model Context Protocol (MCP) (experimental)
+[Compare Source](https://redirect.github.com/ghostfolio/ghostfolio/compare/3.99.0...3.100.0)
 
 ##### Changed
 
-- Improved the *Storybook* stories of the accounts table component
-- Improved the *Storybook* stories of the activities table component
-- Changed the build executor of the client from `@nx/angular:browser-esbuild` to `@nx/angular:application`
-- Improved the language localization for German (`de`)
-- Improved the language localization for Polish (`pl`)
-- Improved the language localization for Spanish (`es`)
-- Upgraded `ngx-skeleton-loader` from version `13.0.0` to `14.0.0`
+- Upgraded the `Node.js` engine from version `>=22.23.4` to `>=22.23.5` (`package.json`)
+- Upgraded `@modelcontextprotocol/core` and `@modelcontextprotocol/server` from version `2.3.1` to `2.4.0`
+- Upgraded `@modelcontextprotocol/node` from version `2.1.1` to `2.1.2`
+- Upgraded `@rekog/mcp-nest` from version `2.0.8` to `2.0.9`
+- Upgraded `dotenv` from version `18.0.3` to `18.0.9`
+- Upgraded `stripe` from version `23.0.1` to `23.1.0`
+- Upgraded `undici` from version `8.12.3` to `8.12.4`
 
 ---
 
@@ -27,9 +22,7 @@
 
 
 ## What's Changed
-* Update softprops/action-gh-release action to v3.0.4 by @renovate[bot] in https://github.com/lildude/ha-addon-ghostfolio/pull/389
-* Update frenck/action-addon-linter action to v2.21.2 by @renovate[bot] in https://github.com/lildude/ha-addon-ghostfolio/pull/390
-* Update Ghostfolio to v3.99.0 by @renovate[bot] in https://github.com/lildude/ha-addon-ghostfolio/pull/391
+* Update Ghostfolio to v3.100.0 by @renovate[bot] in https://github.com/lildude/ha-addon-ghostfolio/pull/392
 
 
-**Full Changelog**: https://github.com/lildude/ha-addon-ghostfolio/compare/v1.233.0...v1.234.0
+**Full Changelog**: https://github.com/lildude/ha-addon-ghostfolio/compare/v1.234.0...v1.235.0
