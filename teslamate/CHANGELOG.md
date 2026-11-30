@@ -1,107 +1,113 @@
 ## TeslaMate Release Notes
 
-### [`v4.4.0`](https://redirect.github.com/teslamate-org/teslamate/releases/tag/v4.4.0)
+### [`v4.5.0`](https://redirect.github.com/teslamate-org/teslamate/releases/tag/v4.5.0)
 
-[Compare Source](https://redirect.github.com/teslamate-org/teslamate/compare/v4.3.0...v4.4.0)
+[Compare Source](https://redirect.github.com/teslamate-org/teslamate/compare/v4.4.0...v4.5.0)
 
-The certificate authority eMudhra generated the private keys of eight of its intermediate CAs incorrectly, so anyone can recover them from the certificates ([incident report](https://bugzilla.mozilla.org/show_bug.cgi?id=2083449)). TeslaMate no longer trusts these CAs, so they cannot be used to impersonate the Tesla streaming API or your MQTT broker ([#&#8203;5882](https://redirect.github.com/teslamate-org/teslamate/issues/5882)).
-The Docker image now ships the CA certificates, so time zone updates download again ([#&#8203;5808](https://redirect.github.com/teslamate-org/teslamate/issues/5808)), and we use the latest Grafana (13.2.4) with its security fixes.
+TeslaMate now publishes the car's VIN over MQTT and shows it as the serial number in the Home Assistant device info, and we use the latest Grafana (13.3.1).
 
-While driving, the car summary and MQTT now show the newest value of stream and poll, so values such as the odometer no longer step back and Home Assistant no longer logs "state is not strictly increasing".
-The Visited dashboard lists the countries and cities each car stopped or charged in, with a day-by-day view per city, and the Temperatures dashboard shows averages over the selected range instead of empty tiles. The charging dashboards label the charger values as AC input and hide them during DC fast charging, and the SuC Charging Cost panel classifies each session by all of its charges, not only the last one.
-Creating, changing or deleting a geofence now re-assigns drives and charges by their actual distance from it, and changing only a geofence's name or costs no longer re-assigns them at all, so saving no longer times out on large databases.
-Maps appear sooner and on phones the footer stays clear of the system gesture area.
+Garbled data from Tesla's stream no longer makes MQTT and Home Assistant show wrong values, and TeslaMate then reconnects to the stream, so correct data arrives again sooner.
+Every drive now gets its elevation, ascent and descent, also when the stream stopped sending positions.
+Changing the address language with many stored addresses no longer crashes the settings page, and Battery Health averages your last 10 charges instead of jumping with each one.
+The Charge Level dashboard draws its moving percentiles several times faster, and looking up addresses or the terrain elevation no longer holds a database connection while waiting.
 
-**Note for MQTT users:** A value the car reports as missing is now published as an empty [MQTT topic](https://docs.teslamate.org/docs/integrations/mqtt#mqtt-topics), e.g. `speed` and `shift_state` once the car is switched off; before, the last value stayed. The car summary in the web UI shows it empty as well. A topic the car has not reported since TeslaMate started is no longer cleared, so its retained value stays. While TeslaMate runs, the `odometer` never decreases and is never published empty.
-
-To make your TeslaMate experience even better, we have made 68 improvements.
+To make your TeslaMate experience even better, we have made 74 improvements.
 
 Enjoy!
 
+##### New features
+
+- feat(mqtt): publish the vehicle's VIN ([#&#8203;5950](https://redirect.github.com/teslamate-org/teslamate/issues/5950) - [@&#8203;DennisGarvey](https://redirect.github.com/DennisGarvey))
+
 ##### Improvements and bug fixes
 
-- feat: use Grafana 13.2.3 ([#&#8203;5803](https://redirect.github.com/teslamate-org/teslamate/issues/5803) - [@&#8203;swiffer](https://redirect.github.com/swiffer))
-- fix(docker): install the CA certificates, so Tzdata can verify TLS and download time zone updates ([#&#8203;5808](https://redirect.github.com/teslamate-org/teslamate/issues/5808) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- fix: use the position's latitude when re-assigning drives and charges to geofences ([#&#8203;5820](https://redirect.github.com/teslamate-org/teslamate/issues/5820) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- fix: re-assign drives and charges only when a geofence's location or radius changes ([#&#8203;5823](https://redirect.github.com/teslamate-org/teslamate/issues/5823) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- perf(web): connect to the map tile server early, so maps appear sooner ([#&#8203;5826](https://redirect.github.com/teslamate-org/teslamate/issues/5826) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- fix(web): label cars without a name by their VIN in the settings, like the car summary ([#&#8203;5821](https://redirect.github.com/teslamate-org/teslamate/issues/5821) - [@&#8203;TUNER88](https://redirect.github.com/TUNER88))
-- fix(web): label cars without a name by their VIN on the charge cost page and in the vehicle reload hint, like the car summary ([#&#8203;5827](https://redirect.github.com/teslamate-org/teslamate/issues/5827) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- fix(vehicle): show the newest value of stream and poll in the car summary and on MQTT, so values such as the odometer no longer step back while driving ([#&#8203;5864](https://redirect.github.com/teslamate-org/teslamate/issues/5864) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- feat: use Grafana 13.2.4 ([#&#8203;5883](https://redirect.github.com/teslamate-org/teslamate/issues/5883) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- fix(web): keep the footer out of the phone's system gesture area and stop the page from scrolling past the screen on phones ([#&#8203;5884](https://redirect.github.com/teslamate-org/teslamate/issues/5884) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- fix(vehicle): keep showing the car's name while it is asleep, for cars whose name Tesla only reports while awake ([#&#8203;5917](https://redirect.github.com/teslamate-org/teslamate/issues/5917) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- feat: use Grafana 13.3.0 ([#&#8203;5918](https://redirect.github.com/teslamate-org/teslamate/issues/5918) - [@&#8203;swiffer](https://redirect.github.com/swiffer))
+- fix(vehicle): wait as long as Tesla asks after too many requests, also while driving ([#&#8203;5924](https://redirect.github.com/teslamate-org/teslamate/issues/5924) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- fix(settings): no longer crash when changing the address language with many stored addresses ([#&#8203;5926](https://redirect.github.com/teslamate-org/teslamate/issues/5926) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- fix(settings): show an error if refreshing the addresses fails, instead of crashing the page ([#&#8203;5926](https://redirect.github.com/teslamate-org/teslamate/issues/5926) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- fix(settings): no longer show an old address refresh error after changing the language again ([#&#8203;5926](https://redirect.github.com/teslamate-org/teslamate/issues/5926) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- fix(settings): changing the address language in two tabs at once leaves all addresses in the language chosen last ([#&#8203;5926](https://redirect.github.com/teslamate-org/teslamate/issues/5926) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- fix(settings): show settings changed during an address refresh as saved ([#&#8203;5926](https://redirect.github.com/teslamate-org/teslamate/issues/5926) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- fix(settings): changing other settings no longer shows the address refresh spinner ([#&#8203;5926](https://redirect.github.com/teslamate-org/teslamate/issues/5926) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- fix(settings): pause before the first reverse geocoding too, as Nominatim's usage policy asks ([#&#8203;5926](https://redirect.github.com/teslamate-org/teslamate/issues/5926) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- fix(vehicle): no longer hold a database connection while looking up the address at charging start ([#&#8203;5929](https://redirect.github.com/teslamate-org/teslamate/issues/5929) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- fix(vehicle): no longer hold a database connection while looking up the addresses at the end of a drive ([#&#8203;5929](https://redirect.github.com/teslamate-org/teslamate/issues/5929) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- fix(locations): space all requests to Nominatim for the whole app, as its usage policy asks ([#&#8203;5929](https://redirect.github.com/teslamate-org/teslamate/issues/5929) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- fix(vehicle): record the elevation and the full ascent and descent of drives during which the stream stopped sending positions ([#&#8203;5940](https://redirect.github.com/teslamate-org/teslamate/issues/5940) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- fix(terrain): add the missing elevation to every drive once it has ended, also to a drive closed by hand long after and, once after an import, to the imported drives, and update their ascent and descent ([#&#8203;5940](https://redirect.github.com/teslamate-org/teslamate/issues/5940) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- fix(vehicle): no longer hold a database connection while looking up the terrain elevation, and no longer crash when that lookup is slow or not yet available ([#&#8203;5940](https://redirect.github.com/teslamate-org/teslamate/issues/5940) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- fix(stream): ignore garbled data from Tesla's stream, which made MQTT and Home Assistant show the power as battery level, a coordinate as shift state and a wrong location ([#&#8203;5923](https://redirect.github.com/teslamate-org/teslamate/issues/5923) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- feat(stream): log ignored garbled data from Tesla's stream at debug level ([#&#8203;5923](https://redirect.github.com/teslamate-org/teslamate/issues/5923) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- fix(stream): reconnect to Tesla's stream when it sends garbled data, so that correct data can arrive again sooner ([#&#8203;5961](https://redirect.github.com/teslamate-org/teslamate/issues/5961) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- fix(mqtt): publish whole-number values from 1000 (e.g. an odometer of 13000 km) and very small values as plain numbers instead of exponent notation like "1.3e4" ([#&#8203;5967](https://redirect.github.com/teslamate-org/teslamate/issues/5967) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- feat: use Grafana 13.3.1 ([#&#8203;5968](https://redirect.github.com/teslamate-org/teslamate/issues/5968) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- feat(mqtt): show the VIN as the serial number in the Home Assistant device info ([#&#8203;5966](https://redirect.github.com/teslamate-org/teslamate/issues/5966) - [@&#8203;DennisGarvey](https://redirect.github.com/DennisGarvey))
+- fix(locale): pick the language only from those TeslaMate is translated into, so that the locale "und" falls back to the default language ([#&#8203;5973](https://redirect.github.com/teslamate-org/teslamate/issues/5973) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
 
 ##### Build, CI, internal
 
-- fix: read TeslaMate's version from one module so a VERSION bump cannot leave a stale copy ([#&#8203;5804](https://redirect.github.com/teslamate-org/teslamate/issues/5804) - [@&#8203;swiffer](https://redirect.github.com/swiffer), [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- build(deps): update flake.lock ([#&#8203;5822](https://redirect.github.com/teslamate-org/teslamate/issues/5822))
-- build(deps): bump localize from 1.2.0 to 1.3.0 in /elixir ([#&#8203;5811](https://redirect.github.com/teslamate-org/teslamate/issues/5811))
-- build(deps-dev): bump sass from 1.104.1 to 1.105.0 in /elixir/assets ([#&#8203;5812](https://redirect.github.com/teslamate-org/teslamate/issues/5812))
-- build(deps): bump [@&#8203;geoman-io/leaflet-geoman-free](https://redirect.github.com/geoman-io/leaflet-geoman-free) from 2.20.1 to 2.20.2 in /elixir/assets ([#&#8203;5813](https://redirect.github.com/teslamate-org/teslamate/issues/5813))
-- build(deps): bump phoenix from 1.8.14 to 1.8.15 in /elixir ([#&#8203;5814](https://redirect.github.com/teslamate-org/teslamate/issues/5814))
-- build(deps): bump tzdata from 1.2.1 to 1.2.2 in /elixir ([#&#8203;5815](https://redirect.github.com/teslamate-org/teslamate/issues/5815))
-- build(deps-dev): bump lazy_html from 0.1.12 to 0.1.13 in /elixir ([#&#8203;5816](https://redirect.github.com/teslamate-org/teslamate/issues/5816))
-- build(deps): bump crate-ci/typos from 1.50.2 to 1.50.3 in the actions-deps group across 1 directory ([#&#8203;5817](https://redirect.github.com/teslamate-org/teslamate/issues/5817))
-- build(deps): bump fast-uri from 3.1.7 to 3.1.8 in /website ([#&#8203;5824](https://redirect.github.com/teslamate-org/teslamate/issues/5824))
-- build(deps): bump brace-expansion from 1.1.18 to 1.1.21 in /website ([#&#8203;5825](https://redirect.github.com/teslamate-org/teslamate/issues/5825))
-- build(nix): add rustc and lldb to the devenv shell, so rust-analyzer finds the sysroot in every editor and Rust can be debugged ([#&#8203;5796](https://redirect.github.com/teslamate-org/teslamate/issues/5796) - [@&#8203;brianmay](https://redirect.github.com/brianmay))
-- ci: run the Rust CI and the Nix hash check whenever one of their build inputs changes, not only rust/ and the mix files ([#&#8203;5828](https://redirect.github.com/teslamate-org/teslamate/issues/5828) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- fix(nix): build with Erlang without wx and fetch the mix deps with the project's Elixir, which shrinks every Nix build by about 0.5 GiB ([#&#8203;5830](https://redirect.github.com/teslamate-org/teslamate/issues/5830) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- ci: run the NixOS module test ([#&#8203;5829](https://redirect.github.com/teslamate-org/teslamate/issues/5829) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- fix(ci): keep the flake.lock and Nix hash workflows out of the other jobs' caches ([#&#8203;5831](https://redirect.github.com/teslamate-org/teslamate/issues/5831) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- feat(rust): add OpenTelemetry support, exporting logs, traces and metrics over OTLP ([aa563418](https://redirect.github.com/teslamate-org/teslamate/commit/aa5634188b369e4ca6402b4811c7c8a48bd658d7) - [@&#8203;brianmay](https://redirect.github.com/brianmay))
-- refactor(rust): prefix the OTLP command line options with `otlp-` ([428eb491](https://redirect.github.com/teslamate-org/teslamate/commit/428eb491eea01852dbc5f9d45f08f2c05ccbe17f) - [@&#8203;brianmay](https://redirect.github.com/brianmay))
-- fix(rust): make the OTLP configuration values optional ([a22cbcba](https://redirect.github.com/teslamate-org/teslamate/commit/a22cbcba9d7d53b297533e2f001997d0634b5ba7) - [@&#8203;brianmay](https://redirect.github.com/brianmay))
-- refactor(rust): require endpoint, username and password as soon as one OTLP value is set ([bbc95ce1](https://redirect.github.com/teslamate-org/teslamate/commit/bbc95ce1f95da17f937fda65c60d1c0860db6df0) - [@&#8203;brianmay](https://redirect.github.com/brianmay))
-- style(rust): fix the formatting ([057270c1](https://redirect.github.com/teslamate-org/teslamate/commit/057270c1938e0714164b77004ecb6e349436915a) - [@&#8203;brianmay](https://redirect.github.com/brianmay))
-- build(deps): bump the opentelemetry-rust group across 1 directory with 6 updates ([#&#8203;5833](https://redirect.github.com/teslamate-org/teslamate/issues/5833))
-- refactor(rust): configure the OTLP export only through the standard OpenTelemetry environment variables, export each signal only when its endpoint is set, and drop the unused dependencies ([#&#8203;5835](https://redirect.github.com/teslamate-org/teslamate/issues/5835) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- fix(db): align import_runs.car_id type with cars.id (smallint) ([#&#8203;5847](https://redirect.github.com/teslamate-org/teslamate/issues/5847) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- refactor(db): rename the range enum to preferred_range ([#&#8203;5860](https://redirect.github.com/teslamate-org/teslamate/issues/5860) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- build(deps): bump finch from 0.23.0 to 0.24.0 in /elixir ([#&#8203;5832](https://redirect.github.com/teslamate-org/teslamate/issues/5832))
-- build(deps): bump anchore/sbom-action from 0.24.2 to 0.24.3 in /.github/actions/build in the actions-deps group across 1 directory ([#&#8203;5834](https://redirect.github.com/teslamate-org/teslamate/issues/5834))
-- build(deps): bump tokio from 1.53.1 to 1.53.3 in /rust ([#&#8203;5836](https://redirect.github.com/teslamate-org/teslamate/issues/5836))
-- build(deps-dev): bump sass from 1.105.0 to 1.105.1 in /elixir/assets ([#&#8203;5837](https://redirect.github.com/teslamate-org/teslamate/issues/5837))
-- build(deps): bump source-map-js from 1.2.1 to 1.2.2 in /elixir/assets ([#&#8203;5838](https://redirect.github.com/teslamate-org/teslamate/issues/5838))
-- build(deps): bump proxy-addr from 2.0.7 to 2.0.8 in /website ([#&#8203;5839](https://redirect.github.com/teslamate-org/teslamate/issues/5839))
-- build(deps): bump source-map-js from 1.2.1 to 1.2.2 in /website ([#&#8203;5840](https://redirect.github.com/teslamate-org/teslamate/issues/5840))
-- build(deps): bump compression from 1.8.1 to 1.8.2 in /website ([#&#8203;5841](https://redirect.github.com/teslamate-org/teslamate/issues/5841))
-- build(deps): bump shell-quote from 1.10.0 to 1.12.0 in /website ([#&#8203;5842](https://redirect.github.com/teslamate-org/teslamate/issues/5842))
-- build(deps): bump joi from 17.13.7 to 17.13.8 in /website ([#&#8203;5843](https://redirect.github.com/teslamate-org/teslamate/issues/5843))
-- build(nix): drop x86_64-darwin, which devenv's nixpkgs no longer supports ([#&#8203;5879](https://redirect.github.com/teslamate-org/teslamate/issues/5879) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- build(deps): update flake.lock ([#&#8203;5850](https://redirect.github.com/teslamate-org/teslamate/issues/5850))
-- build(nix): regenerate treefmt.toml for the updated treefmt-nix ([#&#8203;5850](https://redirect.github.com/teslamate-org/teslamate/issues/5850) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- build(deps): bump follow-redirects from 1.16.0 to 1.16.1 in /website ([#&#8203;5876](https://redirect.github.com/teslamate-org/teslamate/issues/5876))
-- build(deps): bump launch-editor from 2.14.1 to 2.14.2 in /website ([#&#8203;5878](https://redirect.github.com/teslamate-org/teslamate/issues/5878))
-- build(deps): distrust the compromised eMudhra intermediate CAs ([#&#8203;5882](https://redirect.github.com/teslamate-org/teslamate/issues/5882) - [@&#8203;marsavela](https://redirect.github.com/marsavela))
-- fix: update the gettext POT file for the moved layout lines ([06149aab](https://redirect.github.com/teslamate-org/teslamate/commit/06149aab33354102eeb53259176c3a01da99ad86) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- fix: update the PO file references for the moved layout lines ([68ca04be](https://redirect.github.com/teslamate-org/teslamate/commit/68ca04be658aeda4288a205e26bdf6a2f31f23b3) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- ci(typos): skip GitHub handles in Markdown, so contributor names never fail the spell check ([fbf78c1c](https://redirect.github.com/teslamate-org/teslamate/commit/fbf78c1c5e17cb219019a58d2d29afa3c7ae7e07) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- build(deps): bump react and react-dom from 19.3.0 to 19.3.1 in /website ([#&#8203;5887](https://redirect.github.com/teslamate-org/teslamate/issues/5887))
-- build(deps): bump the actions-deps group across 3 directories with 6 updates ([#&#8203;5894](https://redirect.github.com/teslamate-org/teslamate/issues/5894))
-- build(deps): bump phoenix_live_view from 1.2.12 to 1.2.13 in /elixir ([#&#8203;5888](https://redirect.github.com/teslamate-org/teslamate/issues/5888))
-- build(deps): bump tesla from 1.21.3 to 1.22.0 in /elixir ([#&#8203;5890](https://redirect.github.com/teslamate-org/teslamate/issues/5890))
-- build(deps-dev): bump sass from 1.105.1 to 1.105.2 in /elixir/assets ([#&#8203;5889](https://redirect.github.com/teslamate-org/teslamate/issues/5889))
-- build(deps): bump the opentelemetry-rust group in /rust with 5 updates ([#&#8203;5892](https://redirect.github.com/teslamate-org/teslamate/issues/5892))
+- sec(deps): add tinypool override to version 2.1.2 in /website ([#&#8203;5896](https://redirect.github.com/teslamate-org/teslamate/issues/5896) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- sec(deps): add postcss-selector-parser override to version 7.1.6 in /website ([#&#8203;5897](https://redirect.github.com/teslamate-org/teslamate/issues/5897) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- sec(deps): update qs to version 6.16.1 in /website ([#&#8203;5899](https://redirect.github.com/teslamate-org/teslamate/issues/5899) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- sec(deps): update rustls to version 0.23.46 in /rust ([#&#8203;5900](https://redirect.github.com/teslamate-org/teslamate/issues/5900) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- sec(deps): update webpack-dev-middleware to version 7.4.6 in /website ([#&#8203;5901](https://redirect.github.com/teslamate-org/teslamate/issues/5901) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- fix(test): group the canonical_call clauses so the characterization harness compiles with warnings as errors ([#&#8203;5898](https://redirect.github.com/teslamate-org/teslamate/issues/5898) - [@&#8203;swiffer](https://redirect.github.com/swiffer))
+- ci(elixir): compile the test env with warnings as errors so warnings in test/support fail the Elixir Test job ([#&#8203;5913](https://redirect.github.com/teslamate-org/teslamate/issues/5913) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- build(deps): update flake.lock ([#&#8203;5904](https://redirect.github.com/teslamate-org/teslamate/issues/5904))
+- build(deps): bump fast-uri from 3.1.8 to 3.1.9 in /website ([#&#8203;5914](https://redirect.github.com/teslamate-org/teslamate/issues/5914))
+- build(deps): bump body-parser from 1.20.8 to 1.20.9 in /website ([#&#8203;5915](https://redirect.github.com/teslamate-org/teslamate/issues/5915))
+- test(settings): cover reverse geocoding, mismatches, failures and parallel language changes of the address refresh, without sleeping ([#&#8203;5926](https://redirect.github.com/teslamate-org/teslamate/issues/5926) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- test(settings): wait for the update check instead of sleeping a second ([#&#8203;5926](https://redirect.github.com/teslamate-org/teslamate/issues/5926) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- test(updater): wait for the update check before asserting its outcome ([#&#8203;5926](https://redirect.github.com/teslamate-org/teslamate/issues/5926) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- test(locations): fail every test that geocodes while holding a database connection ([#&#8203;5929](https://redirect.github.com/teslamate-org/teslamate/issues/5929) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- test(repair): cover the pacing of the address repair, without sleeping ([#&#8203;5929](https://redirect.github.com/teslamate-org/teslamate/issues/5929) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- build(elixir): run mix ci in the test env with the same checks as CI, warnings as errors and the gettext check included ([#&#8203;5929](https://redirect.github.com/teslamate-org/teslamate/issues/5929) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- test(vehicle): pin the elevation, ascent and descent of a drive whose stream stops sending positions in a characterization scenario ([#&#8203;5940](https://redirect.github.com/teslamate-org/teslamate/issues/5940) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- test(vehicle): hold API events in the vehicle tests through one helper ([#&#8203;5940](https://redirect.github.com/teslamate-org/teslamate/issues/5940) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- test(characterization): replay the Terrain repair end to end, also for a drive closed by hand long after a crash ([#&#8203;5940](https://redirect.github.com/teslamate-org/teslamate/issues/5940) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- build(deps): bump the actions-deps group across 2 directories with 1 update ([#&#8203;5938](https://redirect.github.com/teslamate-org/teslamate/issues/5938))
+- build(deps): bump elixir from 1.20.3-otp-29 to 1.20.4-otp-29 ([#&#8203;5931](https://redirect.github.com/teslamate-org/teslamate/issues/5931))
+- build(deps): bump localize from 1.3.0 to 1.6.0 and localize_web from 1.1.0 to 1.3.0 in /elixir ([#&#8203;5933](https://redirect.github.com/teslamate-org/teslamate/issues/5933))
+- build(deps): bump [@&#8203;geoman-io/leaflet-geoman-free](https://redirect.github.com/geoman-io/leaflet-geoman-free) from 2.20.2 to 2.20.4 in /elixir/assets ([#&#8203;5935](https://redirect.github.com/teslamate-org/teslamate/issues/5935))
+- build(deps): bump tokio from 1.53.3 to 1.54.1 in /rust ([#&#8203;5934](https://redirect.github.com/teslamate-org/teslamate/issues/5934))
+- build(deps-dev): bump sass from 1.105.2 to 1.106.1 in /elixir/assets ([#&#8203;5936](https://redirect.github.com/teslamate-org/teslamate/issues/5936))
+- build(deps): bump follow-redirects from 1.16.1 to 1.16.2 in /website ([#&#8203;5946](https://redirect.github.com/teslamate-org/teslamate/issues/5946))
+- build(deps): bump joi from 17.13.8 to 17.13.9 in /website ([#&#8203;5947](https://redirect.github.com/teslamate-org/teslamate/issues/5947))
+- build(deps): update flake.lock ([#&#8203;5925](https://redirect.github.com/teslamate-org/teslamate/issues/5925))
+- test(characterization): replay stream frames through the stream client and cover garbled frames ([#&#8203;5923](https://redirect.github.com/teslamate-org/teslamate/issues/5923) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- build(deps): update flake.lock ([#&#8203;5958](https://redirect.github.com/teslamate-org/teslamate/issues/5958))
+- test(characterization): compare the numbers in JSON MQTT payloads by their notation, so goldens pin it ([#&#8203;5967](https://redirect.github.com/teslamate-org/teslamate/issues/5967) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- test(characterization): pin plain number notation for coordinates near the prime meridian and a whole-km odometer ([#&#8203;5967](https://redirect.github.com/teslamate-org/teslamate/issues/5967) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- build(deps): bump tesla from 1.22.0 to 1.23.0 in /elixir ([#&#8203;5969](https://redirect.github.com/teslamate-org/teslamate/issues/5969))
+- build(deps-dev): bump dialyxir from 1.4.8 to 1.4.9 in /elixir ([#&#8203;5970](https://redirect.github.com/teslamate-org/teslamate/issues/5970))
+- build(deps): bump floki from 0.38.4 to 0.38.5 in /elixir ([#&#8203;5971](https://redirect.github.com/teslamate-org/teslamate/issues/5971))
+- build(deps-dev): bump sass from 1.106.1 to 1.108.1 in /elixir/assets ([#&#8203;5972](https://redirect.github.com/teslamate-org/teslamate/issues/5972))
+- build(deps): bump localize from 1.6.0 to 1.7.1 and localize_web from 1.3.0 to 1.3.1 in /elixir ([#&#8203;5973](https://redirect.github.com/teslamate-org/teslamate/issues/5973))
+- build(deps): bump [@&#8203;geoman-io/leaflet-geoman-free](https://redirect.github.com/geoman-io/leaflet-geoman-free) from 2.20.4 to 2.20.6 in /elixir/assets ([#&#8203;5974](https://redirect.github.com/teslamate-org/teslamate/issues/5974))
+- build(deps): bump the actions-deps group across 2 directories with 4 updates ([#&#8203;5976](https://redirect.github.com/teslamate-org/teslamate/issues/5976))
+- build(deps): bump timex from 3.7.13 to 4.0.0 in /elixir, remove override on gettext ([#&#8203;5977](https://redirect.github.com/teslamate-org/teslamate/issues/5977))
+- sec(deps): raise serialize-javascript override to version 7.1.3 in /website ([#&#8203;5978](https://redirect.github.com/teslamate-org/teslamate/issues/5978) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- sec(deps): update ecto to version 3.14.3 in /elixir ([#&#8203;5979](https://redirect.github.com/teslamate-org/teslamate/issues/5979) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
 
 ##### Dashboards
 
-- feat(grafana): list the countries and cities each car stopped or charged in on the Visited dashboard, with a day-by-day view per city ([#&#8203;5859](https://redirect.github.com/teslamate-org/teslamate/issues/5859) - [@&#8203;jheredianet](https://redirect.github.com/jheredianet))
-- feat(grafana): replace the Temperatures dashboard's empty last-value tiles with averages over the selected range ([#&#8203;5858](https://redirect.github.com/teslamate-org/teslamate/issues/5858) - [@&#8203;jheredianet](https://redirect.github.com/jheredianet))
-- fix(grafana): classify sessions in the Charging Stats SuC Charging Cost panel by all their charges, not the last one ([#&#8203;5885](https://redirect.github.com/teslamate-org/teslamate/issues/5885) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- fix(grafana): label charger values as AC input and hide them during DC fast charging ([#&#8203;5866](https://redirect.github.com/teslamate-org/teslamate/issues/5866) - [@&#8203;SomSamantray](https://redirect.github.com/SomSamantray), [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- perf(grafana): draw the Charge Level moving percentiles several times faster ([#&#8203;5930](https://redirect.github.com/teslamate-org/teslamate/issues/5930) - [@&#8203;Dulanic](https://redirect.github.com/Dulanic))
+- fix(grafana): the current usable capacity in Battery Health averages your last 10 charges instead of jumping with each one ([#&#8203;5943](https://redirect.github.com/teslamate-org/teslamate/issues/5943) - [@&#8203;Vihvila92](https://redirect.github.com/Vihvila92))
+- feat(grafana): show capacity as % of Usable (new) in the Battery Capacity by Mileage tooltip ([#&#8203;5951](https://redirect.github.com/teslamate-org/teslamate/issues/5951) - [@&#8203;gaardiolor](https://redirect.github.com/gaardiolor))
+- fix(grafana): keep Battery Health working when a custom capacity or range is empty or uses a decimal comma ([#&#8203;5953](https://redirect.github.com/teslamate-org/teslamate/issues/5953) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- fix(grafana): open in-panel TeslaMate links in a new tab so they work when Grafana and TeslaMate share an origin ([#&#8203;5963](https://redirect.github.com/teslamate-org/teslamate/issues/5963) - [@&#8203;misenhower](https://redirect.github.com/misenhower))
 
 ##### Translations
 
-- i18n(it): complete Italian web UI translations ([#&#8203;5875](https://redirect.github.com/teslamate-org/teslamate/issues/5875) - [@&#8203;SiNaPsEr0x](https://redirect.github.com/SiNaPsEr0x))
+- i18n(zh_Hant): translate new web UI strings ([#&#8203;5932](https://redirect.github.com/teslamate-org/teslamate/issues/5932) - [@&#8203;occultsound](https://redirect.github.com/occultsound))
 
 ##### Documentation
 
-- docs(mqtt): describe the Home Assistant discovery cleanup on every start while discovery is disabled ([#&#8203;5845](https://redirect.github.com/teslamate-org/teslamate/issues/5845) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
-- docs(home-assistant): use the binary_sensor domain for the parking brake entity id ([#&#8203;5861](https://redirect.github.com/teslamate-org/teslamate/issues/5861) - [@&#8203;Bascht74](https://redirect.github.com/Bascht74))
-- docs(install): require Elixir 1.19+ on Erlang/OTP 28+ in the manual install guides, install it with mise on Debian ([#&#8203;5877](https://redirect.github.com/teslamate-org/teslamate/issues/5877) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- docs(development): list the gettext check and warnings as errors among the checks mix ci runs ([#&#8203;5929](https://redirect.github.com/teslamate-org/teslamate/issues/5929) - [@&#8203;JakobLichterfeld](https://redirect.github.com/JakobLichterfeld))
+- docs: add Cybertruck to MQTT model values ([#&#8203;5954](https://redirect.github.com/teslamate-org/teslamate/issues/5954) - [@&#8203;DennisGarvey](https://redirect.github.com/DennisGarvey))
 
-[complete changelog](https://redirect.github.com/teslamate-org/teslamate/compare/v4.3.0...v4.4.0)
+[complete changelog](https://redirect.github.com/teslamate-org/teslamate/compare/v4.4.0...v4.5.0)
 
 ---
 
@@ -111,8 +117,8 @@ Enjoy!
 
 
 ## What's Changed
-* Update softprops/action-gh-release action to v3.0.3 by @renovate[bot] in https://github.com/lildude/ha-addon-teslamate/pull/154
-* Update TeslaMate to v4.4.0 by @renovate[bot] in https://github.com/lildude/ha-addon-teslamate/pull/156
+* Update frenck/action-addon-linter action to v2.21.3 by @renovate[bot] in https://github.com/lildude/ha-addon-teslamate/pull/160
+* Update TeslaMate to v4.5.0 by @renovate[bot] in https://github.com/lildude/ha-addon-teslamate/pull/163
 
 
-**Full Changelog**: https://github.com/lildude/ha-addon-teslamate/compare/v2.8.0...v2.9.0
+**Full Changelog**: https://github.com/lildude/ha-addon-teslamate/compare/v2.9.0...v2.10.0
