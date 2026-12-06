@@ -1,30 +1,31 @@
 ## Ghostfolio Release Notes
 
-### [`v3.102.0`](https://redirect.github.com/ghostfolio/ghostfolio/blob/HEAD/CHANGELOG.md#31020---2026-12-02)
+### [`v3.103.0`](https://redirect.github.com/ghostfolio/ghostfolio/blob/HEAD/CHANGELOG.md#31030---2026-12-05)
 
-[Compare Source](https://redirect.github.com/ghostfolio/ghostfolio/compare/3.101.0...3.102.0)
+[Compare Source](https://redirect.github.com/ghostfolio/ghostfolio/compare/3.102.0...3.103.0)
 
 ##### Added
 
-- Added a *Manage Asset Profile* button for administrators to the benchmark detail dialog
-- Added a *Manage Currencies* option for administrators to the base currency selector in the user settings of the user account page
-- Added the token endpoint of OAuth 2.1 to the server of the Model Context Protocol (MCP) (experimental)
+- Added an empty state to the benchmark detail dialog
+- Added `oauthRefreshTokenHash` to the `Access` database schema
 
 ##### Changed
 
-- Extended the coupon system to support the duration extension of the current subscription offer
-- Pinned the *Node.js* version in `.nvmrc` and reused it in the *Build code* *GitHub Action*
-- Improved the language localization for German (`de`)
-- Improved the language localization for Spanish (`es`)
-- Upgraded `@ionic/angular` from version `8.8.12` to `8.8.19`
-- Upgraded `ionicons` from version `8.0.13` to `8.1.0`
+- Moved the refresh tokens of OAuth 2.1 in the server of the Model Context Protocol (MCP) from *Redis* to the database (experimental)
+- Improved the language localization for French (`fr`)
+- Upgraded the *Docker* actions in the *Docker image CD* *GitHub Action*
+- Upgraded `bootstrap` from version `5.3.8` to `5.3.9`
+- Upgraded `bull-board` from version `9.10.4` to `9.14.0`
+- Upgraded `chart.js` from version `4.6.1` to `4.6.2`
 
 ##### Fixed
 
-- Fixed the date shift of the market data in the portfolio calculation in time zones behind UTC
-- Fixed the date shift of the historical market data in the asset profile dialog and the holding detail dialog for users in a time zone behind UTC
-- Fixed the dates of manually entered historical market data in time zones other than UTC
-- Fixed the missing labels of the docker image
+- Fixed the missing error state in the benchmark detail dialog
+- Fixed the keyboard selection of the *Manage Benchmarks* option in the benchmark comparator on the analysis page
+- Fixed the swapped percentages in the static portfolio analysis rule: *Fees* (Fee Ratio)
+- Fixed the missing historical market data of watchlist items before the date of the first activity
+- Fixed the missing mapping for Congo in the country weightings of the *Financial Modeling Prep* service
+- Fixed an internal server error in the authentication with *OpenID Connect* (`OIDC`) if it is disabled (experimental)
 
 ---
 
@@ -34,8 +35,7 @@
 
 
 ## What's Changed
-* Update softprops/action-gh-release action to v3.0.5 by @renovate[bot] in https://github.com/lildude/ha-addon-ghostfolio/pull/395
-* Update Ghostfolio to v3.102.0 by @renovate[bot] in https://github.com/lildude/ha-addon-ghostfolio/pull/396
+* Update Ghostfolio to v3.103.0 by @renovate[bot] in https://github.com/lildude/ha-addon-ghostfolio/pull/397
 
 
-**Full Changelog**: https://github.com/lildude/ha-addon-ghostfolio/compare/v1.236.0...v1.237.0
+**Full Changelog**: https://github.com/lildude/ha-addon-ghostfolio/compare/v1.237.0...v1.238.0
