@@ -1,31 +1,31 @@
 ## Ghostfolio Release Notes
 
-### [`v3.103.0`](https://redirect.github.com/ghostfolio/ghostfolio/blob/HEAD/CHANGELOG.md#31030---2026-12-05)
+### [`v3.104.0`](https://redirect.github.com/ghostfolio/ghostfolio/blob/HEAD/CHANGELOG.md#31040---2026-12-10)
 
-[Compare Source](https://redirect.github.com/ghostfolio/ghostfolio/compare/3.102.0...3.103.0)
+[Compare Source](https://redirect.github.com/ghostfolio/ghostfolio/compare/3.103.0...3.104.0)
 
 ##### Added
 
-- Added an empty state to the benchmark detail dialog
-- Added `oauthRefreshTokenHash` to the `Access` database schema
+- Added the authorization preview and consent endpoints of OAuth 2.1 to the server of the Model Context Protocol (MCP) (experimental)
 
 ##### Changed
 
-- Moved the refresh tokens of OAuth 2.1 in the server of the Model Context Protocol (MCP) from *Redis* to the database (experimental)
-- Improved the language localization for French (`fr`)
-- Upgraded the *Docker* actions in the *Docker image CD* *GitHub Action*
-- Upgraded `bootstrap` from version `5.3.8` to `5.3.9`
-- Upgraded `bull-board` from version `9.10.4` to `9.14.0`
-- Upgraded `chart.js` from version `4.6.1` to `4.6.2`
+- Extended the benchmark detail dialog to include the minimum and the maximum price (experimental)
+- Extended the content of the pricing page
+- Changed the serve executor of the client from `@nx/angular:dev-server` to `@angular/build:dev-server`
+- Hardened the authentication with *Google*
+- Hardened the authentication with *OpenID Connect* (`OIDC`) (experimental)
+- Hardened the validation of the request bodies in the authentication endpoints
+- Hardened the validation of the request bodies in the subscription endpoints
+- Improved the language localization for Korean (`ko`)
+- Upgraded the `Node.js` engine from version `>=22.23.5` to `>=22.24.0` (`package.json`)
+- Upgraded `ionicons` from version `8.1.0` to `8.1.1`
 
 ##### Fixed
 
-- Fixed the missing error state in the benchmark detail dialog
-- Fixed the keyboard selection of the *Manage Benchmarks* option in the benchmark comparator on the analysis page
-- Fixed the swapped percentages in the static portfolio analysis rule: *Fees* (Fee Ratio)
-- Fixed the missing historical market data of watchlist items before the date of the first activity
-- Fixed the missing mapping for Congo in the country weightings of the *Financial Modeling Prep* service
-- Fixed an internal server error in the authentication with *OpenID Connect* (`OIDC`) if it is disabled (experimental)
+- Fixed the validation of the holdings in the asset profile endpoints
+- Fixed the allocation of the holdings in imported asset profiles
+- Fixed the exposed `X-Powered-By` header in the responses of *Bull Board*
 
 ---
 
@@ -35,7 +35,7 @@
 
 
 ## What's Changed
-* Update Ghostfolio to v3.103.0 by @renovate[bot] in https://github.com/lildude/ha-addon-ghostfolio/pull/397
+* Update Ghostfolio to v3.104.0 by @renovate[bot] in https://github.com/lildude/ha-addon-ghostfolio/pull/398
 
 
-**Full Changelog**: https://github.com/lildude/ha-addon-ghostfolio/compare/v1.237.0...v1.238.0
+**Full Changelog**: https://github.com/lildude/ha-addon-ghostfolio/compare/v1.238.0...v1.239.0
